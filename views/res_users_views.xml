@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_inherit_sale_desktop_notify" model="ir.ui.view">
+        <field name="name">res.users.form.sale.desktop.notify</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook/page[@name='preferences']" position="inside">
+                <group string="Notifications">
+                    <field name="fcm_token" readonly="1"/>
+                    <field name="fcm_device_type" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Settings Action -->
+    <record id="action_sale_desktop_notify_settings" model="ir.actions.act_window">
+        <field name="name">Desktop Notifications Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'sale_desktop_notify'}</field>
+    </record>
+
+    <!-- Settings View -->
+    <record id="view_sale_desktop_notify_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.sale.desktop.notify</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Desktop Notifications" string="Desktop Notifications" name="sale_desktop_notify" logo="/sale_desktop_notify/static/description/firebase.png">
+                    <div id="desktop_notifications">
+                        <block title="Test Notifications" name="desktop_notifications_test">
+                            <setting id="test_notification_setting" string="Test Notification" help="Send a test desktop notification to verify the notification system is working correctly.">
+                                <div class="content-group">
+                                    <p>Click the button below to send a test desktop notification to your account.</p>
+                                    <div class="mt16">
+                                        <button name="action_test_notification" type="object" string="Send Test Notification" class="btn btn-primary"/>
+                                    </div>
+                                </div>
+                            </setting>
+                        </block>
+                        <block title="Configuration" name="desktop_notifications_config">
+                            <setting id="firebase_config_setting" string="Firebase Configuration" help="Configure Firebase settings for mobile push notifications.">
+                                <div class="content-group">
+                                    <p>Configure Firebase settings in:</p>
+                                    <p class="mt-2">
+                                        <strong>Settings → Technical → System Parameters</strong>
+                                    </p>
+                                    <ul class="mt-2">
+                                        <li>sale_desktop_notify.firebase_api_key</li>
+                                        <li>sale_desktop_notify.firebase_project_id</li>
+                                        <li>sale_desktop_notify.firebase_messaging_sender_id</li>
+                                        <li>sale_desktop_notify.firebase_app_id</li>
+                                        <li>sale_desktop_notify.firebase_server_key</li>
+                                    </ul>
+                                </div>
+                            </setting>
+                        </block>
+                    </div>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem
+        id="menu_sale_desktop_notify_settings"
+        name="Desktop Notifications"
+        parent="base.menu_administration"
+        action="action_sale_desktop_notify_settings"
+        sequence="100"
+        groups="base.group_user"/>
+</odoo>
